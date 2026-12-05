@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172353">
+  <meta name="description" content="Find your next good thing nearby on Gekomba. A local marketplace prototype for Kenya.">
+  <title>Gekomba — find good things nearby</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!--
+    THESIS: Gekomba makes nearby discovery the first act, not another classifieds grid.
+    OWN-WORLD: Ink-blue market signage, electric-lime price marks, crisp white stock, and blunt geometric type.
+    STORY: Choose a place, search the local mix, and save or try posting a demo listing.
+    FIRST VIEWPORT: A lime search stand anchors the left; a loose stack of real product photos and price tabs proves the marketplace on the right.
+    FORM: Direct, product-first split composition; authored without a concept-seed because Node is unavailable in this environment.
+  -->
+  <div class="announcement">
+    <span class="announcement__dot" aria-hidden="true"></span>
+    <span>A local marketplace prototype for Kenya</span>
+    <span class="announcement__right">DEMO LISTINGS · NOT FOR SALE</span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Gekomba home">
+      <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand__name">ge<span>k</span>omba</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="main-nav__link main-nav__link--active" href="#discover">Discover</a>
+      <a class="main-nav__link" href="#categories">Categories</a>
+      <a class="main-nav__link" href="#how-it-works">How it works</a>
+    </nav>
+    <div class="header-actions">
+      <button class="saved-link" type="button" id="saved-filter" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.75h11v15l-5.5-3.5-5.5 3.5z"/></svg>
+        <span>Saved</span><span class="saved-count" id="saved-count">0</span>
+      </button>
+      <button class="button button--nav" type="button" id="open-listing">
+        <span class="button__plus" aria-hidden="true">+</span> Post a listing
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <div class="hero__stamp"><span>YOUR TOWN, YOUR FINDS</span><span class="stamp-arrow" aria-hidden="true">↗</span></div>
+        <h1 id="hero-title">Good things<br>are <span>closer.</span></h1>
+        <p class="hero__text">From the everyday to the unexpected — find it, love it, pass it on.</p>
+        <form class="search-panel" id="search-form" role="search">
+          <label class="search-panel__field search-panel__field--query">
+            <span class="sr-only">What are you looking for?</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            <input id="search-input" type="search" placeholder="What are you looking for?" autocomplete="off">
+          </label>
+          <label class="search-panel__field search-panel__field--location">
+            <span class="sr-only">Choose a location</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10.1c0 5-7 10.4-7 10.4S5 15.1 5 10.1a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.1"/></svg>
+            <select id="location-select" aria-label="Choose a location">
+              <option value="all">All Kenya</option>
+              <option value="Nairobi">Nairobi</option>
+              <option value="Mombasa">Mombasa</option>
+              <option value="Kisumu">Kisumu</option>
+              <option value="Nakuru">Nakuru</option>
+              <option value="Eldoret">Eldoret</option>
+            </select>
+          </label>
+          <button class="search-button" type="submit" aria-label="Search listings">
+            <span>Search</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+        <div class="hero__note"><span class="note-spark" aria-hidden="true">✳</span> Start with a place, find your next thing.</div>
+      </div>
+      <div class="hero__visual" aria-label="Examples of items in the Gekomba marketplace">
+        <div class="hero__photo hero__photo--main">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Modern wooden coffee table in a living room">
+          <span class="hero-photo-caption">SOMEONE'S NEXT<br>FAVOURITE THING</span>
+        </div>
+        <div class="hero__photo hero__photo--small">
+          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&amp;fit=crop&amp;w=500&amp;q=85" alt="Smartphone displayed against a dark background">
+        </div>
+        <div class="hero-price hero-price--one"><small>DEMO FIND</small><strong>KSh 8,500</strong><span>NAIROBI</span></div>
+        <div class="hero-price hero-price--two"><span class="hero-price__spark" aria-hidden="true">✳</span><span>GOOD FINDS<br>LIVE HERE</span></div>
+        <div class="hero__orbit" aria-hidden="true">BUY<br>NEARBY</div>
+      </div>
+      <div class="hero__bottom">
+        <span>MADE FOR THE WAY WE FIND THINGS</span>
+        <a href="#discover">Scroll to explore <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="category-section" id="categories" aria-labelledby="category-title">
+      <div class="section-heading section-heading--compact">
+        <div>
+          <span class="section-kicker">BROWSE THE MIX</span>
+          <h2 id="category-title">What are you after?</h2>
+        </div>
+        <span class="section-aside">TAP A CATEGORY TO START</span>
+      </div>
+      <div class="category-rail" id="category-rail" aria-label="Filter by category">
+        <button class="category-chip category-chip--active" type="button" data-category="all" aria-pressed="true">
+          <span class="category-chip__icon category-chip__icon--all" aria-hidden="true">✳</span><span>Everything</span>
+        </button>
+        <button class="category-chip" type="button" data-category="Home & living" aria-pressed="false">
+          <span class="category-chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3.5 10 8.5-7 8.5 7v10.5H3.5zM9 20.5v-7h6v7"/></svg></span><span>Home & living</span>
+        </button>
+        <button class="category-chip" type="button" data-category="Phones & tech" aria-pressed="false">
+          <span class="category-chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10 5h4M11 18.5h2"/></svg></span><span>Phones & tech</span>
+        </button>
+        <button class="category-chip" type="button" data-category="Fashion" aria-pressed="false">
+          <span class="category-chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 4 4 2 4-2 5 4-3 4-2-1v10H8V11l-2 1-3-4z"/></svg></span><span>Fashion</span>
+        </button>
+        <button class="category-chip" type="button" data-category="Vehicles" aria-pressed="false">
+          <span class="category-chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 14 2-6h12l2 6v5h-2v-2H6v2H4zM7 14h10M7 17h.1M17 17h.1"/></svg></span><span>Vehicles</span>
+        </button>
+        <button class="category-chip" type="button" data-category="Sports & outdoors" aria-pressed="false">
+          <span class="category-chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 4 2 5-3 3-4 .2M16 4l-2 5 3 3 4 .2M8 20l2-5h4l2 5"/></svg></span><span>Sports & outdoors</span>
+        </button>
+        <button class="category-chip" type="button" data-category="Kids & family" aria-pressed="false">
+          <span class="category-chip__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20v-1a6 6 0 0 1 12 0v1zM15 15a4.5 4.5 0 0 1 6 4v1h-4"/></svg></span><span>Kids & family</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="listings-section" id="discover" aria-labelledby="listings-title">
+      <div class="listings-topline">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">THE LOCAL MIX <span class="demo-label">DEMO</span></span>
+            <h2 id="listings-title">A little bit of <em>everything.</em></h2>
+          </div>
+          <p class="section-description">Sample finds to explore the experience.<br>Real seller listings aren’t connected yet.</p>
+        </div>
+        <div class="results-controls">
+          <span class="results-count" id="results-count" aria-live="polite"></span>
+          <label class="sort-control"><span>Sort:</span>
+            <select id="sort-select" aria-label="Sort listings">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="active-filters" id="active-filters" hidden>
+        <span id="filter-summary"></span><button type="button" id="clear-filters">Clear filters <span aria-hidden="true">×</span></button>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <span class="empty-state__mark" aria-hidden="true">⌕</span>
+        <h3>No finds in this corner yet.</h3>
+        <p>Try a different search or open up your location.</p>
+        <button class="button button--dark" type="button" id="empty-clear">Show all demo listings</button>
+      </div>
+      <div class="listings-bottom">
+        <button class="button button--outline" type="button" id="show-all">Show all demo finds <span aria-hidden="true">↗</span></button>
+        <p><span class="demo-dot"></span> Sample data · Not available to purchase</p>
+      </div>
+    </section>
+
+    <section class="seller-banner" id="how-it-works" aria-labelledby="seller-title">
+      <div class="seller-banner__art" aria-hidden="true">
+        <span class="art-ticket art-ticket--top">LIST IT</span>
+        <span class="art-ticket art-ticket--bottom">PASS IT ON</span>
+        <span class="art-ring"></span>
+        <span class="art-arrow">↗</span>
+      </div>
+      <div class="seller-banner__copy">
+        <span class="section-kicker">GOT SOMETHING TO PASS ON?</span>
+        <h2 id="seller-title">Your next find<br>starts with a <em>first post.</em></h2>
+        <p>Try the demo listing form. Your listing stays in this browser — it won’t be published to a live marketplace.</p>
+        <button class="button button--lime" type="button" id="open-listing-bottom">Try posting a listing <span aria-hidden="true">↗</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand--footer" href="#" aria-label="Gekomba home">
+      <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand__name">ge<span>k</span>omba</span>
+    </a>
+    <p>Find good things nearby.</p>
+    <span class="footer-domain">gekomba.co.ke <span>·</span> prototype</span>
+    <span class="footer-copy">© Gekomba concept · Sample listings only</span>
+  </footer>
+
+  <dialog class="listing-dialog" id="listing-dialog" aria-labelledby="dialog-title">
+    <form class="listing-form" id="listing-form">
+      <div class="dialog-top">
+        <div><span class="section-kicker">LOCAL MIX · DEMO</span><h2 id="dialog-title">Try a first post.</h2></div>
+        <button class="dialog-close" type="button" id="close-dialog" aria-label="Close form">×</button>
+      </div>
+      <p class="dialog-note">This stays on this device as a demo listing. It won’t be published or seen by other people.</p>
+      <label class="form-field">What are you selling?
+        <input type="text" name="title" maxlength="70" placeholder="e.g. Wooden side table" required>
+      </label>
+      <div class="form-row">
+        <label class="form-field">Price (KSh)
+          <input type="number" name="price" min="1" step="1" placeholder="e.g. 2500" required>
+        </label>
+        <label class="form-field">Category
+          <select name="category" required>
+            <option value="Home & living">Home & living</option>
+            <option value="Phones & tech">Phones & tech</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Vehicles">Vehicles</option>
+            <option value="Sports & outdoors">Sports & outdoors</option>
+            <option value="Kids & family">Kids & family</option>
+          </select>
+        </label>
+      </div>
+      <label class="form-field">Where is it?
+        <select name="location" required>
+          <option value="Nairobi">Nairobi</option><option value="Mombasa">Mombasa</option>
+          <option value="Kisumu">Kisumu</option><option value="Nakuru">Nakuru</option><option value="Eldoret">Eldoret</option>
+        </select>
+      </label>
+      <label class="form-field">A few details <span class="optional">(optional)</span>
+        <textarea name="description" rows="3" maxlength="180" placeholder="Tell a buyer what makes it useful."></textarea>
+      </label>
+      <div class="form-message" id="form-message" aria-live="polite"></div>
+      <button class="button button--dark button--full" type="submit">Add demo listing <span aria-hidden="true">↗</span></button>
+    </form>
+  </dialog>
+
+  <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title">
+    <div class="detail-content" id="detail-content"></div>
+    <button class="dialog-close detail-close" type="button" id="close-detail" aria-label="Close listing details">×</button>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
